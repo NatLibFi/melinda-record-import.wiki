@@ -7,7 +7,9 @@
 1. Transformer polls for blobs: **GET /blobs/?state=PENDING_TRANSFORMATION**, retrieves first available blob: *GET /blobs/{id}* and calls **POST /profiles/{id}** with **op=transformationStarted**
 1. Transformer retrieves profile specified in blob metadata: **GET /profiles/{id}** and starts transformation according to profile
 1. If the transformation fails call **POST /blobs/{id}** with **op=transformationFailed**
-1. If the transformation succeeds call **POST /blobs/{id}** with **op=transformationDone** and publish the generated records in to the import queue
+1. If the transformation succeeds
+  1. Validate the transformed records with [marc-record-validate](https://github.com/NatLibFi/marc-record-validators-melinda)
+  1. Call **POST /blobs/{id}** with **op=transformationDone** and publish the generated records in to the import queue
 # Import
 1. Importer polls for records in queue
 1. After fetching record the blob state is checked: **GET /blobs/{id}**. If state is *ABORTED** the record is discarded

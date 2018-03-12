@@ -26,4 +26,4 @@ AMQP queue for transformed records.
 
 ## Overview of the flow
 
-![Overview of the flow"](images/architecture.svg "Overview of the flow")
+![Overview of the flow"](images/architecture.png "Overview of the flow")

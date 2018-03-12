@@ -1,5 +1,7 @@
 #!/bin/bash
 for FILE in $(ls dot/*.dot);do
-  NEW_FILE=$(echo $FILE|sed -e 's|dot/|images/|g' -e 's|\.dot|.svg|g')
-  npx -p viz.js-cli-wrapper dot -Tsvg -o $NEW_FILE $FILE
+  SVG_FILE=$(echo $FILE|sed -e 's|dot/|images/|g' -e 's|\.dot|.svg|g')
+  PNG_FILE=$(echo $FILE|sed -e 's|dot/|images/|g' -e 's|\.dot|.png|g')
+  npx -p viz.js-cli-wrapper dot -Tsvg -o $SVG_FILE $FILE &&
+  convert $SVG_FILE $PNG_FILE
 done

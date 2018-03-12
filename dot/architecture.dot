@@ -1,15 +1,25 @@
 digraph G {
+  forcelabels=true
+  compound=true
   node[shape="Mrecord"]
 
-  Source[label="GUI or service, e.g. File transfer server", shape="record"]
-  Melinda[shape="record"]
-  Source -> API[label="Blob is uploaded"]
+  Source[shape=record, label="GUI or service, e.g. File transfer server"]
+  Melinda[shape=cylinder]
+  Api[label="API"]
+  Controller
+  Transformer
+  Importer
+  Queue[label="Import queue"]
 
-  API -> Transformer[label="New blobs for transformation"]
-  ImportQueue -> Importer[label="Records for import"]
+  Source -> Api[label="Blob is uploaded"]
+  Api -> Controller[label="Blob state changes"]
+  Controller -> Transformer[label="Dispatch Transformers"]
+  Controller -> Importer[label="Dispatch Importers"]
 
-  Transformer -> ImportQueue[label="Transformed records to queue"]
-  Transformer -> API[label="Update state"]
-  Importer -> API[label="Update state"]
+  Api -> Transformer[label="Fetch blob"]
+  Transformer -> Api[label="Update state"]
+  Importer -> Api[label="Update state"]
+  Transformer -> Queue[label="Transformed records to queue"]
+  Queue -> Importer[label="Records for import"]
   Importer -> Melinda
 }

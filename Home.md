@@ -14,7 +14,7 @@ The system is implemented as micro services. Each service also depends on shared
 
 ### Transformer
 
-[Transformer](https://github.com/NatLibFi/melinda-record-import-transformer) transforms blobs to records and published them in to the import queue.
+[Transformer](https://github.com/NatLibFi/melinda-record-import-transformer) transforms blobs to records and publishes them in to the import queue.
 
 ### Importer
 

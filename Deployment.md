@@ -63,7 +63,7 @@ networks:
 # Environment variables
 |Name|Description|
 |---|---|
-|API_URL|This is the URL that is prefixed to path returned by the API. Defaults to _http://localhost:8080_. Set it to _http://<your-public-ip>:8080 when running in Docker|
-|CROWD_URL|URL of the Crowd API service|
-|CROWD_APP_NAME|Crowd application name|
-|CROWD_APP_PASSWORD|Crowd application password|
+|*API_URL*|This is the URL that is prefixed to paths returned by the API. Defaults to _http://localhost:8080_. Set it to _http://<your-public-ip>:8080 when running in Docker|
+|*CROWD_URL*|URL of the Crowd API service|
+|*CROWD_APP_NAME*|Crowd application name|
+|*CROWD_APP_PASSWORD*|Crowd application password|

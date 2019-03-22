@@ -57,12 +57,23 @@ networks:
     driver: overlay
     attachable: true
 ```
-# Deploy the stack
-`docker stack deploy -c record-import.yml record-import`
 # Environment variables
 |Name|Description|
 |---|---|
-|**API_URL**|This is the URL that is prefixed to paths returned by the API. Defaults to _http://localhost:8080_. Set it to _http://<your-public-ip>:8080 when running in Docker|
+|**API_URL**|This is the URL that is prefixed to paths returned by the API. Defaults to *http\://localhost:8080*. Set it to *http\://\<your-public-ip\>:8080* when running in Docker|
 |**CROWD_URL**|URL of the Crowd API service|
 |**CROWD_APP_NAME**|Crowd application name|
 |**CROWD_APP_PASSWORD**|Crowd application password|
+# Deploy the stack
+```sh
+docker stack deploy -c record-import.yml record-import
+```
+## Setting environment variables
+Set these on the command line:
+```sh
+API_URL=http://foo:8080 CROWD_URL=http://bar CROWD_APP_NAME=foo CROWD_APP_PASSWORD=bar docker stack deploy -c record-import.yml record-import
+```
+Or from and env file:
+```sh
+set -a;source .env;set +a;docker stack deploy -c record-import.yml record-import
+```

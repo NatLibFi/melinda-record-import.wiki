@@ -50,8 +50,7 @@ services:
       MONGODB_URI: mongodb://db/db 
       BLOB_METADATA_TTL: '1 hour'
       BLOB_CONTENT_TTL: '15 minutes'
-      IMPORTER_CONCURRENCY: 4
-      CONTAINERS_NETWORKS: "[\"record-import_mq\"]"
+      CONTAINER_NETWORKS: "[\"record-import_mq\"]"
       DEBUG: 1
 networks:
   mq:

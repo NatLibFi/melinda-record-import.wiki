@@ -73,7 +73,7 @@ Set these on the command line:
 ```sh
 API_URL=http://foo:8080 CROWD_URL=http://bar CROWD_APP_NAME=foo CROWD_APP_PASSWORD=bar docker stack deploy -c record-import.yml record-import
 ```
-Or from and env file:
+Or from an env file:
 ```sh
 set -a;source .env;set +a;docker stack deploy -c record-import.yml record-import
 ```

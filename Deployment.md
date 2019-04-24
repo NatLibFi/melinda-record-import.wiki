@@ -1,4 +1,4 @@
-Developing/running/testing the whole system can be done the easiest by using the command and manifest below:
+Developing/running/testing the whole system can be done the easiest by using the commands and manifest below:
 # Docker stack manifest
 ```yml
 version: '3.4'

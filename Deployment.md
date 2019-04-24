@@ -7,6 +7,9 @@ services:
     image: mongo:4
     volumes:
     - /etc/localtime:/etc/localtime:ro
+    deploy:
+      restart_policy:
+        condition: any
   mq:
     image: rabbitmq:3
     volumes:
@@ -16,8 +19,10 @@ services:
     - default
     environment:
       HOSTNAME: mq
+    deploy:
+      restart_policy:
+        condition: any
   api:  
-    image: record-import-api
     image: quay.io/natlibfi/melinda-record-import-api
     depends_on:
     - db
@@ -25,15 +30,15 @@ services:
     - /etc/localtime:/etc/localtime:ro
     environment:            
       API_URL: ${API_URL}
-      MONGODB_URI: mongodb://db/db
-      CROWD_URL: ${CROWD_URL}
-      CROWD_APP_NAME: ${CROWD_APP_NAME}
-      CROWD_APP_PASSWORD: ${CROWD_APP_PASSWORD}    
+      MONGO_URI: mongodb://db/db
+      PASSPORT_USERPASS: '{"username": "foo", "password": "bar"}'
       DEBUG: 1
     ports:
     - "8080:8080"
+    deploy:
+      restart_policy:
+        condition: any
   controller:
-    image: record-import-controller
     image: quay.io/natlibfi/melinda-record-import-controller
     depends_on:
     - api
@@ -44,14 +49,17 @@ services:
     - /var/run/docker.sock:/var/run/docker.sock
     environment:            
       API_URL: ${API_URL}
-      API_USERNAME: ${API_USERNAME}
-      API_PASSWORD: ${API_PASSWORD}
+      API_USERNAME: foo
+      API_PASSWORD: bar
       AMQP_URL: amqp://mq
-      MONGODB_URI: mongodb://db/db 
+      MONGO_URI: mongodb://db/db
       BLOB_METADATA_TTL: '1 hour'
       BLOB_CONTENT_TTL: '15 minutes'
       CONTAINER_NETWORKS: "[\"record-import_mq\"]"
       DEBUG: 1
+    deploy:
+      restart_policy:
+        condition: any
 networks:
   mq:
     driver: overlay
@@ -60,10 +68,7 @@ networks:
 # Environment variables
 |Name|Description|
 |---|---|
-|**API_URL**|This is the URL that is prefixed to paths returned by the API. Defaults to *http\://localhost:8080*. Set it to *http\://\<your-public-ip\>:8080* when running in Docker|
-|**CROWD_URL**|URL of the Crowd API service|
-|**CROWD_APP_NAME**|Crowd application name|
-|**CROWD_APP_PASSWORD**|Crowd application password|
+|**API_URL**|Defaults to *http\://localhost:8080*. Set it to *http\://\<your-public-ip\>:8080* so that the API can be accessed from the dispatched containers and outside Docker.
 # Deploy the stack
 ```sh
 docker stack deploy -c record-import.yml record-import
@@ -71,7 +76,7 @@ docker stack deploy -c record-import.yml record-import
 ## Setting environment variables
 Set these on the command line:
 ```sh
-API_URL=http://foo:8080 CROWD_URL=http://bar CROWD_APP_NAME=foo CROWD_APP_PASSWORD=bar docker stack deploy -c record-import.yml record-import
+API_URL=http://<public-ip>:8080 docker stack deploy -c record-import.yml record-import
 ```
 Or from a env file:
 ```sh

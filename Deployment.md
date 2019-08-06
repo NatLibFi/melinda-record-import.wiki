@@ -28,10 +28,11 @@ services:
     - db
     volumes:
     - /etc/localtime:/etc/localtime:ro
+    - ${USERS_FILE}:/users.json:ro
     environment:            
       API_URL: ${API_URL}
       MONGO_URI: mongodb://db/db
-      PASSPORT_USERPASS: '{"username": "foo", "password": "bar"}'
+      PASSPORT_LOCAL_USERS: 'file:///users.json'
       DEBUG: 1
     ports:
     - "8080:8080"
@@ -69,6 +70,27 @@ networks:
 |Name|Description|
 |---|---|
 |**API_URL**|Defaults to *http\://localhost:8080*. Set it to *http\://\<your-public-ip\>:8080* so that the API can be accessed from the dispatched containers and outside Docker.
+|**USERS_FILE**|File containing the user authentication and authorization "database". See below for the format of this file
+# Local user configuration
+The following shows the format of the user configuration file
+```json
+[
+    {
+        "id": "foo",
+        "password": "bar",
+        "name": {
+            "givenName": "foo",
+            "familyName": "bar"
+        },
+        "displayName": "foo",
+        "emails": [{"value": "foo@fu.bar", "type": "work"}],
+        "organization": [],
+        "groups": [
+            "admin"
+        ]
+    }
+]
+```
 # Deploy the stack
 ```sh
 docker stack deploy -c record-import.yml record-import

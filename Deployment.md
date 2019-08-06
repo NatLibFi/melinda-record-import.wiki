@@ -28,7 +28,7 @@ services:
     - db
     volumes:
     - /etc/localtime:/etc/localtime:ro
-    - ${USERS_FILE}:/users.json:ro
+    - /${USERS_FILE}:/users.json:ro
     environment:            
       API_URL: ${API_URL}
       MONGO_URI: mongodb://db/db

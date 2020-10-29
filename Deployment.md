@@ -172,16 +172,12 @@ set -a;source .env;set +a;docker stack deploy -c record-import.yml record-import
 ```
 # Configuring local stack
 ### Creation of authentication profile for api
-Create dev-user.json file containing information in bellow.
+Create dev-group.json file containing information in bellow. This file specify processing group information like what image is being used as transformer and importer and environment variables they have.
 ```json
 {
   "import": {
     "image": "quay.io/natlibfi/melinda-record-import-importer-dummy:latest",
     "env": {
-      "SRU_URL": "< SRU_URL >",
-      "REST_API_URL": "< REST_API_URL >",
-      "REST_API_USERNAME": "< REST_API_USERNAME >",
-      "REST_API_PASSWORD": "< REST_API_PASSWORD >",
       "NOOP_MELINDA_IMPORT": "1",
       "LOG_LEVEL": "debug"
     }
@@ -202,11 +198,24 @@ Create dev-user.json file containing information in bellow.
 ```
 ### Adding authentication profile to api
 ```sh
-npx @natlibfi/melinda-record-import-cli profiles modify foo dev-user.json
+npx @natlibfi/melinda-record-import-cli profiles modify foo dev-group.json
+```
+# Now you should be ready to develop in your local docker environment.
+When you input blobs to system use creator account information made in users.json. And as content type use 
+```sh
+npx @natlibfi/melinda-record-import-cli blobs create <file> -p <profile id e.g. foo> -t <contentType e.g. application/json>
+```
+Creating your local transformer or importer images
+```sh
+Docker image create -t <image name> <file location>
 ```
 
-
 # Docker dev tips:
+Melinda-record-import-cli command help.
+```sh
+npx @natlibfi/melinda-record-import-cli --help
+```
+
 Shutdown docker stack
 ```sh
 docker stack rm record-import

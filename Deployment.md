@@ -135,6 +135,19 @@ The following shows the format of the user configuration file
   }
 ]
 ```
+**Creator**, **transformer** and **importer** are blob operation permission groups.
+**Dev** is processing group that binds source, transformer and importer.
+
+| Operation   | Permission groups     |
+|-------------|-----------------------|
+| Query       | all                   |
+| Read        | all                   |
+| Create      | creator               |
+| Update      | importer, transformer |
+| Abort       | all                   |
+| ReadContent | all                   |
+	
+
 # Deploy the stack
 ```sh
 docker stack deploy -c record-import.yml record-import

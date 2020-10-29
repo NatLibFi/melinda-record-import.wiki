@@ -170,6 +170,41 @@ Or from a env file: (Recommended)
 ```sh
 set -a;source .env;set +a;docker stack deploy -c record-import.yml record-import
 ```
+# Configuring local stack
+### Creation of authentication profile for api
+Create dev-user.json file containing information in bellow.
+```json
+{
+  "import": {
+    "image": "quay.io/natlibfi/melinda-record-import-importer-dummy:latest",
+    "env": {
+      "SRU_URL": "< SRU_URL >",
+      "REST_API_URL": "< REST_API_URL >",
+      "REST_API_USERNAME": "< REST_API_USERNAME >",
+      "REST_API_PASSWORD": "< REST_API_PASSWORD >",
+      "NOOP_MELINDA_IMPORT": "1",
+      "LOG_LEVEL": "debug"
+    }
+  },
+  "transformation": {
+    "image": "quay.io/natlibfi/melinda-record-import-transformer-dummy:latest",
+    "env": {
+      "LOG_LEVEL": "debug"
+    }
+  },
+  "auth": {
+    "groups": [
+      "dev"
+    ]
+  },
+  "id": "dev"
+}
+```
+### Adding authentication profile to api
+```sh
+npx @natlibfi/melinda-record-import-cli profiles modify foo dev-user.json
+```
+
 
 # Docker dev tips:
 Shutdown docker stack

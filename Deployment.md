@@ -95,7 +95,7 @@ The following shows the format of the user configuration file
       "givenName": "foo",
       "familyName": "bar"
     },
-    "displayName": "TEST CREATOR FOO",
+    "displayName": "DEV CREATOR",
     "emails": [{"value": "foo@fu.bar", "type": "work"}],
     "organization": [],
     "groups": [
@@ -110,7 +110,7 @@ The following shows the format of the user configuration file
       "givenName": "fii",
       "familyName": "faa"
     },
-    "displayName": "TEST TRANSFORMER FII",
+    "displayName": "DEV TRANSFORMER",
     "emails": [{"value": "foo@fu.bar", "type": "work"}],
     "organization": [],
     "groups": [
@@ -125,7 +125,7 @@ The following shows the format of the user configuration file
       "givenName": "faa",
       "familyName": "fuu"
     },
-    "displayName": "TEST IMPORTER FAA",
+    "displayName": "DEV IMPORTER",
     "emails": [{"value": "foo@fu.bar", "type": "work"}],
     "organization": [],
     "groups": [
@@ -149,6 +149,11 @@ The following shows the format of the user configuration file
 	
 
 # Deploy the stack
+## Deploying network for stack
+```sh
+----
+```
+
 ```sh
 docker stack deploy -c record-import.yml record-import
 ```

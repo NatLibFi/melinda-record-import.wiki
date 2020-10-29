@@ -1,7 +1,7 @@
 Developing/running/testing the whole system can be done the easiest by using the commands and manifest below:
 # Docker stack manifest
 ```yml
-version: '3.4'
+version: '3.7'
 services:
   db:
     image: mongo:4
@@ -23,7 +23,7 @@ services:
       restart_policy:
         condition: any
   api:  
-    image: quay.io/natlibfi/melinda-record-import-api
+    image: quay.io/natlibfi/melinda-record-import-api:latest
     depends_on:
     - db
     volumes:
@@ -33,14 +33,18 @@ services:
       API_URL: ${API_URL}
       MONGO_URI: mongodb://db/db
       PASSPORT_LOCAL_USERS: 'file:///users.json'
-      DEBUG: 1
+      TZ: Europe/Helsinki
+      LOG_LEVEL: debug
     ports:
-    - "8080:8080"
+    - target: 8080
+      published: 8080
+      protocol: http
+      mode: host
     deploy:
       restart_policy:
         condition: any
   controller:
-    image: quay.io/natlibfi/melinda-record-import-controller
+    image: quay.io/natlibfi/melinda-record-import-controller:latest
     depends_on:
     - api
     - db
@@ -52,19 +56,28 @@ services:
       API_URL: ${API_URL}
       API_USERNAME: foo
       API_PASSWORD: bar
+      API_USERNAME_IMPORTER: faa
+      API_PASSWORD_IMPORTER: fuu
+      API_USERNAME_TRANSFORMER: fii
+      API_PASSWORD_TRANSFORMER: faa
       AMQP_URL: amqp://mq
       MONGO_URI: mongodb://db/db
       BLOB_METADATA_TTL: '1 hour'
       BLOB_CONTENT_TTL: '15 minutes'
       CONTAINER_NETWORKS: "[\"record-import_mq\"]"
-      DEBUG: 1
+      JOB_FREQ_PRUNE_CONTAINERS: '1 day'
+      BLOB_METADATA_TTL: '1 day'
+      BLOB_CONTENT_TTL: '1 day'
+      CONTAINER_CONCURRENCY: 5
+      TZ: Europe/Helsinki
+      LOG_LEVEL: debug
     deploy:
       restart_policy:
         condition: any
 networks:
   mq:
-    driver: overlay
-    attachable: true
+    external: true
+    name: record-import_mq
 ```
 # Environment variables
 |Name|Description|
@@ -75,20 +88,51 @@ networks:
 The following shows the format of the user configuration file
 ```json
 [
-    {
-        "id": "foo",
-        "password": "bar",
-        "name": {
-            "givenName": "foo",
-            "familyName": "bar"
-        },
-        "displayName": "foo",
-        "emails": [{"value": "foo@fu.bar", "type": "work"}],
-        "organization": [],
-        "groups": [
-            "admin"
-        ]
-    }
+  {
+    "id": "foo",
+    "password": "bar",
+    "name": {
+      "givenName": "foo",
+      "familyName": "bar"
+    },
+    "displayName": "TEST CREATOR FOO",
+    "emails": [{"value": "foo@fu.bar", "type": "work"}],
+    "organization": [],
+    "groups": [
+      "creator",
+      "dev"
+    ]
+  },
+  {
+    "id": "fii",
+    "password": "faa",
+    "name": {
+      "givenName": "fii",
+      "familyName": "faa"
+    },
+    "displayName": "TEST TRANSFORMER FII",
+    "emails": [{"value": "foo@fu.bar", "type": "work"}],
+    "organization": [],
+    "groups": [
+      "transformer",
+      "dev"
+    ]
+  },
+  {
+    "id": "faa",
+    "password": "fuu",
+    "name": {
+      "givenName": "faa",
+      "familyName": "fuu"
+    },
+    "displayName": "TEST IMPORTER FAA",
+    "emails": [{"value": "foo@fu.bar", "type": "work"}],
+    "organization": [],
+    "groups": [
+      "importer",
+      "dev"
+    ]
+  }
 ]
 ```
 # Deploy the stack

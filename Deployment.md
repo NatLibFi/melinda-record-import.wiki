@@ -146,23 +146,49 @@ The following shows the format of the user configuration file
 | Update      | importer, transformer |
 | Abort       | all                   |
 | ReadContent | all                   |
-	
 
 # Deploy the stack
-## Deploying network for stack
+### Docker to swarm mode
 ```sh
-----
+docker swarm init
 ```
 
+### Deploying network for stack
+```sh
+docker network create --attachable -d overlay --scope swarm --internal record-import_mq
+```
+
+### Deploying the stack
 ```sh
 docker stack deploy -c record-import.yml record-import
 ```
-## Setting environment variables
-Set these on the command line:
+### Setting environment variables
 ```sh
 API_URL=http://<public-ip>:8080 docker stack deploy -c record-import.yml record-import
 ```
-Or from a env file:
+Or from a env file: (Recommended)
 ```sh
 set -a;source .env;set +a;docker stack deploy -c record-import.yml record-import
+```
+
+# Docker dev tips:
+Shutdown docker stack
+```sh
+docker stack rm record-import
+```
+
+How to check logs
+```sh
+docker container ls -a
+
+docker container logs <container id>
+
+docker container logs -f <container id>
+```
+
+Rabbit mq status (Blob queues)
+```sh
+docker exec <container id> rabbitmqctl status
+
+docker exec <container id> rabbitmqctl list_queues
 ```
